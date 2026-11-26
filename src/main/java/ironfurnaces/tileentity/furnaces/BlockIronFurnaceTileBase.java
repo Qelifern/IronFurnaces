@@ -1203,7 +1203,7 @@ public abstract class BlockIronFurnaceTileBase extends TileEntityInventory imple
                 if (other == null) {
                     continue;
                 }
-                if (other.canReceive() && other.getEnergyStored() < other.getMaxEnergyStored()) {
+                if (other.canReceive() && other.receiveEnergy(getEnergy(), true) > 0) {
                     tiles.put(tile, dir.getOpposite());
                 }
             }
@@ -1226,7 +1226,7 @@ public abstract class BlockIronFurnaceTileBase extends TileEntityInventory imple
                 if (other == null) {
                     continue;
                 }
-                if (other.canReceive() && other.getEnergyStored() < other.getMaxEnergyStored()) {
+                if (other.canReceive() && other.receiveEnergy(getEnergy(), true) > 0) {
                     tiles.put(tile, dir.getOpposite());
                 }
             }
