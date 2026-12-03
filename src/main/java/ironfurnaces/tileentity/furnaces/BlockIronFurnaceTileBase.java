@@ -1716,7 +1716,7 @@ public abstract class BlockIronFurnaceTileBase extends TileEntityInventory imple
                 this.setItem(FUEL, new ItemStack(Items.WATER_BUCKET));
             }
             if (ModList.get().isLoaded("pmmo")) {
-                handleSmeltedPMMO(itemstack, level, worldPosition);
+                handleSmeltedPMMO(itemstack.copyWithCount(1), itemstack1.copy(), level, worldPosition);
             }
             itemstack.shrink(1);
         }
@@ -1751,7 +1751,7 @@ public abstract class BlockIronFurnaceTileBase extends TileEntityInventory imple
                 this.setRecipeUsed(recipe);
             }
             if (ModList.get().isLoaded("pmmo")) {
-                handleSmeltedPMMO(itemstack, level, worldPosition);
+                handleSmeltedPMMO(itemstack.copyWithCount(1), itemstack1.copy(), level, worldPosition);
             }
             itemstack.shrink(1);
         }
@@ -1781,7 +1781,7 @@ public abstract class BlockIronFurnaceTileBase extends TileEntityInventory imple
                 this.setItem(FUEL, new ItemStack(Items.WATER_BUCKET));
             }
             if (ModList.get().isLoaded("pmmo")) {
-                handleSmeltedPMMO(itemstack, level, worldPosition);
+                handleSmeltedPMMO(itemstack.copyWithCount(decrement), itemstack1.copyWithCount(whenSmelted), level, worldPosition);
             }
 
             itemstack.shrink(decrement);
@@ -1809,14 +1809,14 @@ public abstract class BlockIronFurnaceTileBase extends TileEntityInventory imple
                 }
             }
             if (ModList.get().isLoaded("pmmo")) {
-                handleSmeltedPMMO(itemstack, level, worldPosition);
+                handleSmeltedPMMO(itemstack.copyWithCount(decrement), itemstack1.copyWithCount(whenSmelted), level, worldPosition);
             }
             itemstack.shrink(decrement);
         }
     }
 
-    private void handleSmeltedPMMO(ItemStack stack, Level level, BlockPos pos) {
-        FurnaceHandler.handle(new FurnaceBurnEvent(stack, level, pos));
+    private void handleSmeltedPMMO(ItemStack input, ItemStack output, Level level, BlockPos pos) {
+        FurnaceHandler.handle(new FurnaceBurnEvent(input, output, level, pos));
     }
 
 
